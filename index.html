@@ -237,10 +237,73 @@ html[data-theme="dark"]{--ok:#4ade80;--ok-soft:#0b2e1a;--bad:#f87171;--bad-soft:
 .q-card-ctrl{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
 .q-card-progress{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
 
+/* ===== v2: advanced part, mastery, pager, help modal ===== */
+:root{--adv:#7c3aed;--adv-soft:#f5f3ff}
+html[data-theme="dark"]{--adv:#a78bfa;--adv-soft:#2e1065}
+.pb-adv{background:var(--adv-soft);color:var(--adv)}
+.adv summary .idx{background:var(--adv-soft);color:var(--adv)}
+.adv .blk h4::before{background:var(--adv)}
+.t-new{background:var(--adv-soft);color:var(--adv)}
+.t-new::before{content:"＋ "}
+
+.side-progress{padding:4px 10px 2px 10px}
+.sp-text{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.sp-text b{color:var(--ok)}
+.sp-bar{height:5px;background:var(--surface-2);border:1px solid var(--border);border-radius:3px;overflow:hidden;margin-top:5px}
+.sp-bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.sp-reset{border:none;background:transparent;color:var(--muted);font-size:11px;cursor:pointer;padding:0 2px;font-family:inherit;text-decoration:underline dotted}
+.sp-reset:hover{color:var(--rose)}
+.nav-link.done{color:var(--muted)}
+.nav-link.done .n{color:var(--ok);font-weight:700}
+.nav-link.done .n::after{content:" ✓"}
+
+.chk{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:11.5px;font-weight:500;
+  color:var(--muted);cursor:pointer;padding:2px 9px;border-radius:20px;border:1px solid var(--border);background:var(--surface);transition:.15s;white-space:nowrap}
+.chk::before{content:"○";font-size:12px;line-height:1}
+.chk:hover{border-color:var(--ok);color:var(--ok)}
+.chk[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.chk[aria-pressed="true"]::before{content:"✓"}
+summary.has-chk .caret{margin-left:6px}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin:0 22px 22px;padding-top:14px;border-top:1px dashed var(--border)}
+.pager a{flex:1;max-width:46%;padding:9px 14px;border:1px solid var(--border);border-radius:9px;font-size:12.5px;color:var(--muted);
+  background:var(--surface-2);transition:.15s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:hover{border-color:var(--brand);color:var(--brand)}
+.pager a.next{text-align:right;margin-left:auto}
+
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:80;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);max-width:560px;width:100%;
+  max-height:86vh;overflow:auto;padding:22px 24px;position:relative}
+.modal-box h3{margin:0 0 12px;font-size:16px}
+.modal-close{position:absolute;top:12px;right:12px;border:none;background:var(--surface-2);color:var(--muted);width:30px;height:30px;
+  border-radius:50%;cursor:pointer;font-size:13px}
+.modal-close:hover{color:var(--text)}
+.modal-box table{min-width:0}
+.modal-box td:first-child{white-space:nowrap}
+kbd{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:12px;background:var(--surface-2);border:1px solid var(--border);
+  border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text)}
+
+.resume-btn{display:none;border:1px solid var(--shell);background:var(--shell-soft);color:var(--shell);border-radius:9px;padding:8px 12px;
+  cursor:pointer;font-size:13px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit}
+.resume-btn.show{display:inline-block;animation:fadeIn .3s ease}
+a.plain,button.plain{font:inherit;color:inherit}
+h4{scroll-margin-top:90px}
+@media(max-width:720px){
+  .chk span.t{display:none}
+  .chk{padding:3px 7px}
+  .nav-group .part-badge{display:none}
+  .hd{padding:10px 14px;gap:10px}
+  .hd-actions{margin-left:0;width:100%;gap:8px}
+  .search-wrap{flex:1;min-width:0}
+  .search-wrap input,.search-wrap input:focus{width:100%}
+  .icon-btn{padding:8px 10px}
+  .resume-btn{max-width:100%}
+}
 @media(max-width:960px){
   .layout{grid-template-columns:1fr;padding:16px}
   .menu-btn{display:inline-block}
-  .sidebar{position:fixed;left:0;top:70px;height:calc(100vh - 70px);width:250px;z-index:45;
+  .sidebar{position:fixed;left:0;top:var(--hd,70px);height:calc(100vh - var(--hd,70px));width:250px;z-index:45;
     border-radius:0;transform:translateX(-105%);transition:.25s}
   .sidebar.open{transform:translateX(0)}
   .search-wrap input{width:170px}
@@ -255,7 +318,7 @@ html[data-theme="dark"]{--ok:#4ade80;--ok-soft:#0b2e1a;--bad:#f87171;--bad-soft:
   .q-card{height:260px}
 }
 @media print{
-  .quiz-tabs,.q-actions,.q-card-ctrl,.q-card-progress{display:none!important}
+  .quiz-tabs,.q-actions,.q-card-ctrl,.q-card-progress,.chk,.pager,.modal,.resume-btn,.side-progress,.t-new{display:none!important}
   header,.sidebar,.top-btn,.icon-btn{display:none!important}
   .layout{display:block;padding:0}
   .chapter{break-inside:avoid;box-shadow:none;border:1px solid #ccc;margin-bottom:10px}
@@ -283,8 +346,10 @@ html[data-theme="dark"]{--ok:#4ade80;--ok-soft:#0b2e1a;--bad:#f87171;--bad-soft:
         <span class="s-icon">⌕</span>
       </div>
       <span id="searchInfo"></span>
-      <button class="icon-btn" id="themeBtn" title="切换主题">◐ 主题</button>
-      <button class="icon-btn" id="expandBtn" title="展开或收起全部">⇕ 全部</button>
+      <button class="resume-btn" id="resumeBtn" title="回到上次读到的章节"></button>
+      <button class="icon-btn" id="themeBtn" title="切换主题（快捷键 T）">◐ 主题</button>
+      <button class="icon-btn" id="expandBtn" title="展开或收起全部（快捷键 E）">⇕ 全部</button>
+      <button class="icon-btn" id="helpBtn" title="快捷键说明（快捷键 ?）">⌨ 快捷键</button>
     </div>
   </div>
 </header>
@@ -293,6 +358,10 @@ html[data-theme="dark"]{--ok:#4ade80;--ok-soft:#0b2e1a;--bad:#f87171;--bad-soft:
   <aside class="sidebar" id="sidebar">
     <div class="nav-group">开始</div>
     <a class="nav-link" href="#top" data-target="top"><span class="n">◎</span>使用说明</a>
+    <div class="side-progress">
+      <div class="sp-text"><span>学习进度</span><span><b id="spNum">0</b> / <span id="spTotal">0</span> 章 <button class="sp-reset" id="resetProgress" title="清空学习进度">重置</button></span></div>
+      <div class="sp-bar"><i id="spBar"></i></div>
+    </div>
 
     <div class="nav-group">第一部分 <span class="part-badge pb-linux">Linux</span></div>
     <a class="nav-link" href="#l1" data-target="l1"><span class="n">01</span>入门与概念</a>
@@ -318,6 +387,17 @@ html[data-theme="dark"]{--ok:#4ade80;--ok-soft:#0b2e1a;--bad:#f87171;--bad-soft:
     <a class="nav-link" href="#s6" data-target="s6"><span class="n">06</span>Shell 工具 <span class="tag t-key">重点</span></a>
     <a class="nav-link" href="#s7" data-target="s7"><span class="n">07</span>正则表达式</a>
 
+    <div class="nav-group">第三部分 <span class="part-badge pb-adv">拓展</span></div>
+    <a class="nav-link" href="#a1" data-target="a1"><span class="n">A1</span>命令行效率进阶</a>
+    <a class="nav-link" href="#a2" data-target="a2"><span class="n">A2</span>文本处理进阶</a>
+    <a class="nav-link" href="#a3" data-target="a3"><span class="n">A3</span>环境变量与配置</a>
+    <a class="nav-link" href="#a4" data-target="a4"><span class="n">A4</span>网络与文件传输</a>
+    <a class="nav-link" href="#a5" data-target="a5"><span class="n">A5</span>软件安装进阶</a>
+    <a class="nav-link" href="#a6" data-target="a6"><span class="n">A6</span>权限进阶</a>
+    <a class="nav-link" href="#a7" data-target="a7"><span class="n">A7</span>日志与排错实战</a>
+    <a class="nav-link" href="#a8" data-target="a8"><span class="n">A8</span>Shell 进阶</a>
+    <a class="nav-link" href="#a9" data-target="a9"><span class="n">A9</span>场景速查表</a>
+
     <div class="nav-group">复习</div>
     <a class="nav-link" href="#recap" data-target="recap"><span class="n">★</span>考前速记清单</a>
 
@@ -328,13 +408,14 @@ html[data-theme="dark"]{--ok:#4ade80;--ok-soft:#0b2e1a;--bad:#f87171;--bad-soft:
   <main>
     <section class="intro" id="top">
       <h2>如何使用这份手册</h2>
-      <p>这份手册系统梳理了 Linux（Ubuntu）系统管理与 Shell 编程的核心知识点，按「学习 → 复习 → 查阅」三种场景设计。</p>
-      <p>· <b>学习</b>：按左侧目录顺序阅读，每章可折叠，边看边敲命令。<br>
+      <p>这份手册分为两部分：<b>第一、二部分</b>是 Linux 系统管理与 Shell 编程的核心知识点，<b>第三部分「拓展」</b>是在此之上补充的实战内容——日常真正用 Linux 时最常用、但教材里没讲到的技巧。</p>
+      <p>· <b>学习</b>：按左侧目录顺序阅读，每章可折叠，边看边敲命令；学完一章点标题右侧的「○」标记为已掌握，侧边栏会显示学习进度。<br>
          · <b>复习</b>：直接跳到「考前速记清单」，或只看带 <span class="tag t-key">重点</span> 标记的小节；学完到「交互式自测」里答题、写命令、翻卡片自检。<br>
-         · <b>查阅</b>：顶部搜索框输入命令名或关键词（如 <code class="inl">chmod</code>、<code class="inl">awk</code>、<code class="inl">正则</code>），一键定位并高亮。</p>
+         · <b>查阅</b>：顶部搜索框输入命令名或关键词（如 <code class="inl">chmod</code>、<code class="inl">awk</code>、<code class="inl">正则</code>），一键定位并高亮；遇到具体问题可先看 <a href="#a9" class="jump">A9 场景速查表</a>。</p>
       <div class="legend">
         <span><b>蓝色</b> = Linux 系统基础</span>
         <span><b>青色</b> = Shell 编程</span>
+        <span><b>紫色</b> = 实战拓展</span>
         <span><span class="tag t-key">重点</span> 高频考点</span>
         <span><span class="tag t-tip">技巧</span> 实用经验</span>
         <span><span class="tag t-warn">注意</span> 易错点</span>
@@ -1032,9 +1113,703 @@ ifconfig ens33 | awk -F " " '/inet /{print $2}'   # 切割 IP</div>
       </div>
     </details>
 
+    <!-- ============ ADVANCED PART (beyond the base material) ============ -->
+    <details class="chapter adv" id="a1" open>
+      <summary><span class="idx">A1</span>命令行效率进阶 <span class="sum-sub">快捷键 · 通配符 · 引号 · 重定向</span><span class="tag t-new">拓展</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>更多快捷键 <span class="tag t-key">高频</span></h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>快捷键</th><th>功能</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><code>Ctrl + R</code></td><td>搜索历史命令</td><td>输入关键字后继续按 Ctrl+R 向前翻，回车执行，Esc 留在命令行修改</td></tr>
+              <tr><td><code>Ctrl + A</code> / <code>Ctrl + E</code></td><td>光标跳到行首 / 行尾</td><td>修改长命令的参数时不用一直按方向键</td></tr>
+              <tr><td><code>Ctrl + U</code> / <code>Ctrl + K</code></td><td>删除光标前 / 光标后的内容</td><td>Ctrl+U 删到行首，Ctrl+K 删到行尾</td></tr>
+              <tr><td><code>Ctrl + W</code></td><td>删除光标前一个单词</td><td>路径敲错一段时很好用</td></tr>
+              <tr><td><code>Alt + .</code></td><td>插入上一条命令的最后一个参数</td><td><code>mkdir dir</code> 后输入 <code>cd </code> 再按 Alt+.</td></tr>
+              <tr><td><code>Ctrl + Z</code></td><td>暂停当前程序并放到后台</td><td>配合 <code>jobs</code>、<code>fg</code>、<code>bg</code> 使用，见 A8</td></tr>
+              <tr><td><code>Ctrl + D</code></td><td>发送结束符（EOF）</td><td>在空行上按相当于输入 <code>exit</code></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="blk">
+          <h4>历史命令的复用</h4>
+          <div class="cmd">history            # 查看历史命令（每条带编号）
+!ls                 # 执行最近一条以 ls 开头的命令
+!123                # 执行历史中编号为 123 的命令
+!!                  # 重新执行上一条命令
+sudo !!             # 上一条命令忘了加 sudo 时最常用
+!$                  # 上一条命令的最后一个参数
+history -c          # 清空历史记录</div>
+          <div class="note red"><code class="inl">!</code> 开头的命令不看内容直接执行，用在 <code class="inl">rm</code> 之类命令上之前先按 <code class="inl">Ctrl + R</code> 调出来确认。</div>
+        </div>
+        <div class="blk">
+          <h4>通配符</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>通配符</th><th>含义</th><th>示例</th></tr></thead>
+            <tbody>
+              <tr><td><code>*</code></td><td>任意长度的任意字符</td><td><code>ls *.log</code></td></tr>
+              <tr><td><code>?</code></td><td>任意单个字符</td><td><code>ls file?.txt</code></td></tr>
+              <tr><td><code>[abc]</code> / <code>[a-z]</code></td><td>括号内的任意一个字符</td><td><code>ls file[123].txt</code></td></tr>
+              <tr><td><code>[!abc]</code></td><td>不在括号内的任意一个字符</td><td><code>ls file[!0].bak</code></td></tr>
+              <tr><td><code>{a,b}</code></td><td>展开成多个词</td><td><code>cp file.txt{,.bak}</code> 等于 <code>cp file.txt file.txt.bak</code></td></tr>
+              <tr><td><code>~</code></td><td>当前用户的家目录</td><td><code>cd ~/Documents</code></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="blk">
+          <h4>引号与命令替换 <span class="tag t-key">易错</span></h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>写法</th><th>含义</th><th>示例</th></tr></thead>
+            <tbody>
+              <tr><td>单引号 <code>' '</code></td><td>原样保留，不解析任何内容</td><td><code>echo '$HOME'</code> 输出 <code>$HOME</code></td></tr>
+              <tr><td>双引号 <code>" "</code></td><td>解析 <code>$变量</code> 和 <code>$( )</code>，并保留空格</td><td><code>echo "$HOME"</code> 输出家目录路径</td></tr>
+              <tr><td><code>$( )</code></td><td>命令替换：先执行命令，再用结果替换</td><td><code>echo "now: $(date)"</code></td></tr>
+              <tr><td>不加引号</td><td>按空格拆成多个参数，变量值含空格时会出错</td><td>写成 <code>"$file"</code> 更安全</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="blk">
+          <h4>alias 别名与查找命令</h4>
+          <div class="cmd">alias                    # 查看当前所有别名
+alias ll='ls -alF'       # 定义别名（重新打开终端后失效）
+unalias ll               # 取消别名
+\ll                      # 忽略别名，执行原命令
+
+type cd                  # 判断命令类型：内建命令 / 别名 / 外部程序
+which ls                 # 外部命令的可执行文件所在路径
+whereis ls               # 二进制、源码和手册页的位置</div>
+          <p>想让别名永久生效，把 <code class="inl">alias ll='ls -alF'</code> 写进 <code class="inl">~/.bashrc</code>，再执行 <code class="inl">source ~/.bashrc</code>（见 A3）。</p>
+        </div>
+        <div class="blk">
+          <h4>重定向进阶 <span class="tag t-key">高频</span></h4>
+          <p>每个进程有三个标准流：<b>0</b> 标准输入、<b>1</b> 标准输出、<b>2</b> 标准错误。普通重定向只处理 1。</p>
+          <div class="cmd">cmd &gt; out.log           # 标准输出覆盖写入
+cmd &gt;&gt; out.log          # 标准输出追加写入
+cmd 2&gt; err.log           # 只把错误输出写入文件
+cmd &gt; all.log 2&gt;&amp;1     # 正确输出和错误输出写入同一个文件
+cmd &amp;&gt; /dev/null         # 丢弃全部输出（bash 的简写）
+ls nofile 2&gt; /dev/null     # 隐藏报错信息，只看正常结果
+cmd &lt; input.txt          # 从文件读取标准输入</div>
+          <div class="note red"><code class="inl">2&gt;&amp;1</code> 的位置有讲究：写在 <code class="inl">&gt; 文件</code> 之后才有效。写成 <code class="inl">cmd 2&gt;&amp;1 &gt; 文件</code> 时，错误输出仍然显示在屏幕上。</div>
+        </div>
+        <div class="blk">
+          <h4>管道的好帮手</h4>
+          <div class="cmd">ls | wc -l                          # 统计当前目录下的条目数
+ps aux | grep nginx | grep -v grep     # 排除 grep 命令自身所在的行
+cmd | tee out.log                     # 同时显示在屏幕上并保存到文件
+cat file | sort | uniq                # 排序并去重</div>
+          <p>更多文本处理命令（<code class="inl">sed</code>、<code class="inl">sort</code>、<code class="inl">xargs</code> 等）见 A2。</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter adv" id="a2" open>
+      <summary><span class="idx">A2</span>文本处理进阶 <span class="sum-sub">sed · sort · uniq · xargs · 经典组合</span><span class="tag t-new">拓展</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>sed — 流编辑器 <span class="tag t-key">高频</span></h4>
+          <p>sed 按行处理文本，最常用的是替换。不加 <code class="inl">-i</code> 时只把结果显示在屏幕上，不改动文件。</p>
+          <div class="cmd">sed 's/old/new/' file             # 每行只替换第 1 处
+sed 's/old/new/g' file            # 每行替换全部
+sed -i 's/old/new/g' file         # 直接修改文件
+sed -i.bak 's/old/new/g' file     # 修改文件，同时保留 file.bak 备份
+sed -n '5,10p' file               # 只打印第 5 到 10 行
+sed '/^#/d' file                  # 删除以 # 开头的注释行
+sed -n '/^root/p' /etc/passwd     # 只输出以 root 开头的行
+sed 's/[[:space:]]*$//' file      # 删除每行末尾的空白字符</div>
+          <ul>
+            <li>要替换的内容本身含有 <code class="inl">/</code>（例如路径）时，可以换分隔符：<code class="inl">sed 's#/old/path#/new/path#g' file</code></li>
+            <li><code class="inl">-i</code> 会直接改文件，操作前先用不带 <code class="inl">-i</code> 的命令预览结果，或用 <code class="inl">-i.bak</code> 留备份</li>
+          </ul>
+        </div>
+        <div class="blk">
+          <h4>sort 与 uniq — 排序和去重</h4>
+          <div class="cmd">sort file                       # 按字典序排序
+sort -n file                      # 按数值大小排序
+sort -r file                      # 逆序
+sort -t: -k3 -n /etc/passwd       # 以冒号分隔，按第 3 列的数值排序
+sort -h sizes.txt                 # 按大小排序（如 2K、100M、1G）
+sort file | uniq -c               # 统计每种行出现的次数
+sort file | uniq -c | sort -rn    # 按出现次数从多到少排列</div>
+          <div class="note"><code class="inl">uniq</code> 只合并<b>相邻</b>的重复行，所以统计出现次数前要先 <code class="inl">sort</code>；<code class="inl">-c</code> 输出的第一列是次数。</div>
+        </div>
+        <div class="blk">
+          <h4>xargs — 把输入变成参数 <span class="tag t-key">重点</span></h4>
+          <p>管道把前面的输出交给后面的<b>标准输入</b>；而 <code class="inl">rm</code>、<code class="inl">cp</code> 等命令只认<b>参数</b>，这时就要用 xargs 把标准输入转成参数。</p>
+          <div class="cmd">find . -name "*.log" | xargs rm              # 删除找到的文件
+find . -name "*.txt" | xargs -I{} cp {} backup/   # 逐个处理，{} 代表每个文件名
+cat urls.txt | xargs -n1 -P4 curl -O              # 4 个并发逐行下载
+grep -rl "old" . | xargs sed -i 's/old/new/g'      # 批量替换多个文件中的内容</div>
+          <div class="note red">文件名里可能含有空格时，用 <code class="inl">find . -print0 | xargs -0</code>，否则一个文件会被拆成几个参数。</div>
+        </div>
+        <div class="blk">
+          <h4>tr、wc 与 diff</h4>
+          <div class="cmd">tr 'a-z' 'A-Z' &lt; file       # 小写转大写
+tr -d '\r' &lt; win.txt           # 删除 Windows 换行符 ^M
+wc -l file                     # 行数（-w 单词数，-c 字节数）
+diff -u a.txt b.txt            # 对比两个文件的差异</div>
+        </div>
+        <div class="blk">
+          <h4>经典组合 <span class="tag t-tip">实战</span></h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>需求</th><th>命令</th></tr></thead>
+            <tbody>
+              <tr><td>统计日志中访问次数最多的 10 个 IP</td><td><code>awk '{print $1}' access.log | sort | uniq -c | sort -rn | head</code></td></tr>
+              <tr><td>找出当前目录下最大的 10 个文件</td><td><code>du -ah . | sort -rh | head</code></td></tr>
+              <tr><td>查看文件第 100 到 120 行</td><td><code>sed -n '100,120p' file</code></td></tr>
+              <tr><td>删除文件中的空行</td><td><code>sed '/^$/d' file</code></td></tr>
+              <tr><td>统计每种扩展名的文件数量</td><td><code>ls | sed 's/.*\.//' | sort | uniq -c</code></td></tr>
+              <tr><td>把所有 .txt 文件改成 .bak</td><td><code>for f in *.txt; do mv "$f" "${f%.txt}.bak"; done</code></td></tr>
+              <tr><td>批量去掉文件中的 Windows 换行符</td><td><code>find . -name "*.sh" | xargs sed -i 's/\r$//'</code></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter adv" id="a3" open>
+      <summary><span class="idx">A3</span>环境变量与配置文件 <span class="sum-sub">PATH · bashrc · 别名永久化</span><span class="tag t-new">拓展</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>环境变量的查看与设置</h4>
+          <div class="cmd">env                      # 查看全部环境变量（也可用 printenv）
+echo $PATH                # 命令搜索路径，多个目录用冒号分隔
+export NAME=value         # 设置环境变量，子进程可以继承
+NAME=value                # 普通变量，只在当前 shell 中有效
+unset NAME                # 删除变量
+source 脚本               # 在当前 shell 中执行脚本（也可写成 . 脚本）</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>变量</th><th>含义</th></tr></thead>
+            <tbody>
+              <tr><td><code>PATH</code></td><td>输入命令时的搜索目录列表，从前往后查找，找到第一个就执行</td></tr>
+              <tr><td><code>HOME</code> / <code>USER</code> / <code>PWD</code></td><td>家目录 / 当前用户名 / 当前目录</td></tr>
+              <tr><td><code>SHELL</code></td><td>当前使用的 shell 程序</td></tr>
+              <tr><td><code>LANG</code></td><td>语言与编码，中文系统通常为 <code>zh_CN.UTF-8</code></td></tr>
+              <tr><td><code>PS1</code></td><td>命令提示符的格式，如 <code>\u@\h:\w\$</code> 表示“用户@主机:目录$”</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="blk">
+          <h4>配置文件的加载顺序 <span class="tag t-key">重点</span></h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>文件</th><th>何时加载</th><th>典型用途</th></tr></thead>
+            <tbody>
+              <tr><td><code>/etc/environment</code></td><td>用户登录时</td><td>系统级环境变量</td></tr>
+              <tr><td><code>/etc/profile</code></td><td>用户登录时</td><td>对所有用户生效的系统设置</td></tr>
+              <tr><td><code>~/.profile</code></td><td>当前用户登录时</td><td>个人登录配置，默认会继续加载 <code>~/.bashrc</code></td></tr>
+              <tr><td><code>/etc/bash.bashrc</code></td><td>每次打开交互式终端</td><td>对所有用户生效的终端设置</td></tr>
+              <tr><td><code>~/.bashrc</code></td><td>当前用户每次打开终端</td><td><b>别名、PATH 等个人设置最常写在这里</b></td></tr>
+            </tbody>
+          </table></div>
+          <p>修改配置文件后不会自动生效，需要执行 <code class="inl">source ~/.bashrc</code>，或者重新打开终端。</p>
+        </div>
+        <div class="blk">
+          <h4>把命令所在目录永久加入 PATH</h4>
+          <div class="cmd"># 1. 把下面这行追加到 ~/.bashrc（注意 $PATH 要保留）
+echo 'export PATH=$PATH:$HOME/bin' &gt;&gt; ~/.bashrc
+# 2. 让配置立即生效
+source ~/.bashrc
+# 3. 验证
+echo $PATH
+which 你的命令</div>
+          <div class="note red">写成 <code class="inl">export PATH=$HOME/bin</code> 会覆盖原来的 PATH，导致 <code class="inl">ls</code> 等命令全部找不到。务必带上 <code class="inl">$PATH:</code>。</div>
+        </div>
+        <div class="blk">
+          <h4>常见问题</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>现象</th><th>原因与解决办法</th></tr></thead>
+            <tbody>
+              <tr><td>自己写的脚本提示 command not found</td><td>脚本所在目录不在 PATH 中；用绝对路径或 <code>./脚本名</code> 执行，或按上面的方法加入 PATH</td></tr>
+              <tr><td>通过 SSH 执行命令时读不到环境变量</td><td>非交互式 shell 不加载 <code>~/.bashrc</code>；环境变量要写在 <code>~/.profile</code> 或 <code>/etc/environment</code> 中</td></tr>
+              <tr><td>终端中文显示为乱码</td><td>执行 <code>locale</code> 查看编码，执行 <code>export LANG=zh_CN.UTF-8</code> 后重试</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter adv" id="a4" open>
+      <summary><span class="idx">A4</span>网络与文件传输 <span class="sum-sub">ip · ss · curl · scp · rsync</span><span class="tag t-new">拓展</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>查看网络状态 <span class="tag t-key">高频</span></h4>
+          <div class="cmd">ip addr                # 查看网卡和 IP 地址（ifconfig 的现代替代）
+ip route                # 查看路由表和默认网关
+hostname -I             # 只显示本机的 IP 地址
+ping -c 4 目标地址       # 发送 4 个数据包测试连通性
+ss -tulnp               # 查看正在监听的端口</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>ss 选项</th><th>含义</th></tr></thead>
+            <tbody>
+              <tr><td><code>-t</code> / <code>-u</code></td><td>只看 TCP / UDP 连接</td></tr>
+              <tr><td><code>-l</code></td><td>只看处于监听状态的端口</td></tr>
+              <tr><td><code>-n</code></td><td>用数字显示端口和地址，不做名称解析</td></tr>
+              <tr><td><code>-p</code></td><td>显示占用端口的进程（需要 sudo）</td></tr>
+            </tbody>
+          </table></div>
+          <p><code class="inl">ss</code> 是系统自带的命令，而 <code class="inl">netstat</code> 需要另外安装 <code class="inl">net-tools</code>，两者输出相近，建议优先使用 <code class="inl">ss</code>。</p>
+        </div>
+        <div class="blk">
+          <h4>域名解析与接口测试</h4>
+          <div class="cmd">nslookup 域名                     # 查看域名解析到的 IP
+getent hosts 域名                 # 不安装额外工具也能查询解析
+curl -I https://example.com       # 只查看响应头
+curl -o 文件名 URL                 # 下载并指定保存的文件名
+curl -O URL                        # 按远端文件名下载
+curl -L URL                        # 跟随重定向
+curl -X POST -d "a=1&b=2" URL      # 发送 POST 请求，常用于测试接口
+wget -c URL                        # 下载，支持断点续传</div>
+        </div>
+        <div class="blk">
+          <h4>远程复制：scp</h4>
+          <div class="cmd">scp file.txt user@192.168.1.10:/home/user/     # 上传文件
+scp user@192.168.1.10:/home/user/file.txt .       # 下载文件
+scp -r dir user@192.168.1.10:/home/user/          # 递归复制整个目录
+scp -P 2222 file.txt user@192.168.1.10:/tmp/       # 指定 SSH 端口（大写 P）</div>
+        </div>
+        <div class="blk">
+          <h4>增量同步：rsync</h4>
+          <p>scp 每次都完整复制，rsync 只传输有变化的部分，重复同步大目录时快得多。</p>
+          <div class="cmd">rsync -avz --progress dir/ user@host:/backup/dir/   # 本地同步到远程
+rsync -avz user@host:/backup/dir/ ./dir/             # 远程同步到本地
+rsync -avz --delete src/ user@host:/dst/             # 让目标目录与源目录完全一致</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>选项</th><th>含义</th></tr></thead>
+            <tbody>
+              <tr><td><code>-a</code></td><td>归档模式，保留权限、时间戳、软链接和目录结构</td></tr>
+              <tr><td><code>-v</code></td><td>显示过程</td></tr>
+              <tr><td><code>-z</code></td><td>传输时压缩</td></tr>
+              <tr><td><code>--delete</code></td><td>删除目标目录中源目录没有的文件</td></tr>
+            </tbody>
+          </table></div>
+          <div class="note red">源路径末尾有没有 <code class="inl">/</code> 含义不同：<code class="inl">dir/</code> 复制的是目录里面的内容，<code class="inl">dir</code> 复制的是目录本身。<code class="inl">--delete</code> 会删除目标端的文件，把源和目标写反就会造成数据丢失。</div>
+        </div>
+        <div class="blk">
+          <h4>打包后直接传输 <span class="tag t-tip">技巧</span></h4>
+          <div class="cmd"># 本地打包，直接在远程解包，不生成中间文件
+tar czf - dir | ssh user@host "tar xzf - -C /目标目录"</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter adv" id="a5" open>
+      <summary><span class="idx">A5</span>软件安装进阶 <span class="sum-sub">deb · snap · 源码编译 · 自定义服务</span><span class="tag t-new">拓展</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>几种安装方式的对比</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>方式</th><th>适用场景</th><th>优点与不足</th></tr></thead>
+            <tbody>
+              <tr><td><code>apt</code></td><td>软件已在官方仓库中</td><td>自动处理依赖、便于升级，首选方式</td></tr>
+              <tr><td>deb 包</td><td>官网提供了 .deb 安装包</td><td>双击或 <code>dpkg -i</code> 安装，不自动处理依赖</td></tr>
+              <tr><td>snap</td><td>仓库里的版本过旧，或想用沙箱隔离的软件</td><td>自带依赖、自动更新，首次启动较慢</td></tr>
+              <tr><td>源码编译</td><td>需要最新版本，或要自定义编译选项</td><td>最灵活，但耗时且依赖需手动安装</td></tr>
+              <tr><td>免安装压缩包 / AppImage</td><td>单个目录即可运行的软件</td><td>解压后直接运行，卸载时删除目录即可</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="blk">
+          <h4>deb 包与 dpkg</h4>
+          <div class="cmd">sudo dpkg -i package.deb       # 安装 deb 包
+sudo apt -f install             # 安装后提示缺少依赖时，自动补齐
+dpkg -l | grep nginx             # 查询某个软件包是否已安装及版本
+dpkg -S /usr/bin/ls              # 查询某个文件属于哪个软件包</div>
+        </div>
+        <div class="blk">
+          <h4>snap</h4>
+          <div class="cmd">snap list                      # 查看已安装的 snap 软件
+sudo snap install 软件名        # 安装
+sudo snap refresh 软件名        # 更新
+sudo snap remove 软件名         # 卸载</div>
+        </div>
+        <div class="blk">
+          <h4>源码编译安装</h4>
+          <div class="cmd">sudo apt install build-essential     # 安装 gcc、make 等编译工具
+tar -xf app-1.0.tar.gz               # 解压源码
+cd app-1.0
+./configure                          # 检查依赖并生成 Makefile（部分项目用 cmake）
+make                                 # 编译
+sudo make install                    # 安装到 /usr/local</div>
+          <p>编译前先阅读源码目录中的 <code class="inl">README</code> 和 <code class="inl">INSTALL</code> 文件，其中列出了需要预先安装的依赖库。</p>
+        </div>
+        <div class="blk">
+          <h4>把国内镜像站设为软件源 <span class="tag t-tip">提速</span></h4>
+          <p>默认的软件源服务器在国外，<code class="inl">apt update</code> 和下载可能很慢。可以换成清华、阿里等镜像站：先备份 <code class="inl">/etc/apt/sources.list</code>，再按镜像站帮助页给出的内容替换其中的地址，最后执行 <code class="inl">sudo apt update</code>。代码中的系统版本号（如 22.04 对应 <code class="inl">jammy</code>）要与自己的系统一致。</p>
+          <div class="cmd">sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak
+sudo vim /etc/apt/sources.list          # 把其中的软件源地址替换为镜像站地址
+sudo apt update</div>
+        </div>
+        <div class="blk">
+          <h4>把自己的程序注册为系统服务 <span class="tag t-tip">实战</span></h4>
+          <p>按第 3 章的方式，用 <code class="inl">systemctl</code> 管理的程序需要一个以 <code class="inl">.service</code> 结尾的配置文件。新建 <code class="inl">/etc/systemd/system/myapp.service</code>，内容如下：</p>
+          <pre>[Unit]
+Description=My App
+After=network.target
+
+[Service]
+ExecStart=/opt/myapp/start.sh
+Restart=always
+User=ubuntu
+
+[Install]
+WantedBy=multi-user.target</pre>
+          <div class="cmd">sudo systemctl daemon-reload            # 配置文件有改动后重新加载
+sudo systemctl enable --now myapp.service   # 设置开机自启并立即启动
+sudo systemctl status myapp                 # 查看运行状态
+journalctl -u myapp -f                      # 实时查看该服务的日志</div>
+          <ul>
+            <li><code class="inl">Restart=always</code>：进程退出后自动重启</li>
+            <li><code class="inl">ExecStart</code> 要写绝对路径，脚本需要有可执行权限</li>
+            <li>删除服务：先 <code class="inl">systemctl disable --now myapp</code>，再删除 <code class="inl">.service</code> 文件，最后执行 <code class="inl">daemon-reload</code></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter adv" id="a6" open>
+      <summary><span class="idx">A6</span>权限进阶 <span class="sum-sub">su 与 sudo · umask · 特殊权限 · ACL</span><span class="tag t-new">拓展</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>su 与 sudo 的区别</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>命令</th><th>需要的密码</th><th>效果</th></tr></thead>
+            <tbody>
+              <tr><td><code>su</code></td><td>root 的密码</td><td>切换为 root 用户，环境变量大多不变</td></tr>
+              <tr><td><code>su -</code></td><td>root 的密码</td><td>切换为 root，同时加载 root 的环境变量</td></tr>
+              <tr><td><code>sudo 命令</code></td><td>当前用户自己的密码</td><td>以 root 身份执行这一条命令</td></tr>
+              <tr><td><code>sudo -i</code></td><td>当前用户自己的密码</td><td>切换到 root 的登录环境，等同于 <code>su -</code></td></tr>
+            </tbody>
+          </table></div>
+          <p>多台机器共用一个 root 密码不安全，所以服务器上通常禁用 root 直接登录，只允许有权限的普通用户通过 sudo 提权。能使用 sudo 的用户需要在 <code class="inl">/etc/sudoers</code>（或 <code class="inl">/etc/sudoers.d/</code> 目录）中配置。</p>
+        </div>
+        <div class="blk">
+          <h4>用户信息存在哪里</h4>
+          <div class="cmd">id                       # 当前用户的 uid、gid 和所属的全部组
+head -1 /etc/passwd       # root:x:0:0:root:/root:/bin/bash</div>
+          <p><code class="inl">/etc/passwd</code> 每行有 7 个字段，用冒号分隔：</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>字段</th><th>root</th><th>x</th><th>0</th><th>0</th><th>root</th><th>/root</th><th>/bin/bash</th></tr></thead>
+            <tbody>
+              <tr><td>含义</td><td>用户名</td><td>密码占位符</td><td>UID</td><td>GID</td><td>描述</td><td>家目录</td><td>登录 shell</td></tr>
+            </tbody>
+          </table></div>
+          <p>真正的密码加密后保存在 <code class="inl">/etc/shadow</code> 中，只有 root 能读取；组的信息保存在 <code class="inl">/etc/group</code> 中。root 的 UID 固定为 0，普通用户从 1000 开始。</p>
+        </div>
+        <div class="blk">
+          <h4>umask — 默认权限</h4>
+          <p>新建文件和目录的默认权限由 umask 决定：从最大权限中去掉 umask 对应的位。</p>
+          <div class="cmd">umask            # 查看当前值，Ubuntu 普通用户默认为 0002，root 为 0022
+umask 022         # 临时修改（重新登录后恢复）
+# 永久修改：在 ~/.bashrc 中加入 umask 022</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>umask</th><th>新建文件</th><th>新建目录</th></tr></thead>
+            <tbody>
+              <tr><td><code>0022</code></td><td><code>rw-r--r--</code>（644）</td><td><code>rwxr-xr-x</code>（755）</td></tr>
+              <tr><td><code>0002</code></td><td><code>rw-rw-r--</code>（664）</td><td><code>rwxrwxr-x</code>（775）</td></tr>
+              <tr><td><code>0077</code></td><td><code>rw-------</code>（600）</td><td><code>rwx------</code>（700）</td></tr>
+            </tbody>
+          </table></div>
+          <div class="note">计算方法：<b>文件</b>的最大值是 666，<b>目录</b>的最大值是 777，每一位分别减去 umask 的对应位，不需要借位。例如 0002 下文件为 666 − 002 = 664。</div>
+        </div>
+        <div class="blk">
+          <h4>特殊权限：SUID、SGID、Sticky <span class="tag t-key">重点</span></h4>
+          <p>在 rwx 之外还有三个特殊位，用数字表示时写在最前面一位：SUID 是 4，SGID 是 2，Sticky 是 1。</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>权限</th><th>数字</th><th>作用</th><th>典型例子</th></tr></thead>
+            <tbody>
+              <tr><td>SUID</td><td>4</td><td>执行者运行程序时临时获得文件属主的权限</td><td><code>/usr/bin/passwd</code>：普通用户执行它才能修改 <code>/etc/shadow</code></td></tr>
+              <tr><td>SGID</td><td>2</td><td>用在目录上时，目录中新建的文件自动属于该目录的属组</td><td>团队共享目录</td></tr>
+              <tr><td>Sticky</td><td>1</td><td>用在目录上时，只有文件属主才能删除自己的文件</td><td><code>/tmp</code>，权限为 <code>1777</code></td></tr>
+            </tbody>
+          </table></div>
+          <div class="cmd">ls -l /usr/bin/passwd     # -rwsr-xr-x，x 的位置是 s，说明有 SUID
+ls -ld /tmp               # drwxrwxrwt，末位是 t，说明有 Sticky
+sudo chmod 1777 /tmp      # 同时设置 Sticky 与 rwxrwxrwx</div>
+          <div class="note red">用 <code class="inl">chmod -R 777</code> 或 <code class="inl">chmod 000</code> 这类三位写法不会改动特殊位；若要清除它们，需要写成四位，如 <code class="inl">chmod 0755</code>。</div>
+        </div>
+        <div class="blk">
+          <h4>锁定文件与单独授权</h4>
+          <div class="cmd"># chattr：给文件加上不可修改的属性，即使是 root 也无法删除或修改
+sudo chattr +i /etc/resolv.conf
+lsattr /etc/resolv.conf           # 查看，显示 i 表示已锁定
+sudo chattr -i /etc/resolv.conf    # 解除锁定
+
+# ACL：在不改变原有属主和属组的情况下，单独给某个用户授权
+sudo setfacl -m u:tom:rw file.txt   # 允许用户 tom 读写 file.txt
+getfacl file.txt                    # 查看 ACL
+sudo setfacl -x u:tom file.txt      # 删除这条授权</div>
+          <p>设置了 ACL 的文件在 <code class="inl">ls -l</code> 输出中，权限字符串末尾会多出一个 <code class="inl">+</code>。</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter adv" id="a7" open>
+      <summary><span class="idx">A7</span>日志与排错实战 <span class="sum-sub">journalctl · 排错流程 · 报错速查</span><span class="tag t-new">拓展</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>journalctl — 查看系统和服务的日志 <span class="tag t-key">高频</span></h4>
+          <div class="cmd">journalctl                      # 查看全部系统日志
+journalctl -u ssh               # 只看某个服务的日志
+journalctl -u ssh -f            # 实时跟踪某个服务
+journalctl -e                   # 跳到日志末尾
+journalctl -p err -b            # 本次开机以来的错误级别日志
+journalctl --since "10 min ago"  # 只看最近 10 分钟
+journalctl -b                   # 只看本次开机以来的日志</div>
+          <p>服务启动失败时，第一步通常是执行 <code class="inl">systemctl status 服务名</code>，第二步执行 <code class="inl">journalctl -u 服务名 -e</code> 查看详细原因。</p>
+        </div>
+        <div class="blk">
+          <h4>/var/log 下的常见日志文件</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>文件</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td><code>/var/log/syslog</code></td><td>系统综合日志，多数服务的信息都会记录在这里</td></tr>
+              <tr><td><code>/var/log/auth.log</code></td><td>登录、sudo 提权和 SSH 认证记录</td></tr>
+              <tr><td><code>/var/log/kern.log</code></td><td>内核消息，硬件和驱动问题看这里</td></tr>
+              <tr><td><code>/var/log/dpkg.log</code></td><td>软件包的安装、升级和卸载记录</td></tr>
+              <tr><td><code>/var/log/nginx/</code></td><td>安装 nginx 后的访问日志和错误日志</td></tr>
+              <tr><td><code>dmesg</code></td><td>内核缓冲区的消息，查看硬件识别情况</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="blk">
+          <h4>排错流程 <span class="tag t-key">方法论</span></h4>
+          <p>遇到问题时按固定顺序逐项排查，不要凭猜测修改：</p>
+          <ol>
+            <li><b>记录现象</b>：完整复制报错信息，确认问题是每次都出现还是偶尔出现</li>
+            <li><b>检查服务</b>：<code class="inl">systemctl status 服务名</code>，确认状态是否为 <code class="inl">active (running)</code></li>
+            <li><b>检查端口</b>：<code class="inl">ss -tulnp | grep 端口号</code>，确认程序确实在监听</li>
+            <li><b>检查网络</b>：<code class="inl">ping</code> 测试连通，<code class="inl">curl</code> 测试接口</li>
+            <li><b>查看日志</b>：<code class="inl">journalctl -u 服务名 -e</code>，从日志末尾的第一条错误开始查</li>
+            <li><b>检查磁盘</b>：<code class="inl">df -h</code> 查看空间，<code class="inl">df -i</code> 查看 inode</li>
+            <li><b>检查权限</b>：<code class="inl">ls -l</code> 查看属主和权限，核对运行服务的用户</li>
+            <li><b>检查资源</b>：<code class="inl">top</code>、<code class="inl">free -h</code> 查看内存和 CPU 是否耗尽</li>
+          </ol>
+        </div>
+        <div class="blk">
+          <h4>常用排错命令</h4>
+          <div class="cmd"># 磁盘
+df -h                                   # 各分区的使用率
+df -i                                   # inode 使用率，文件数量过多时会用尽
+du -h --max-depth=1 /var | sort -rh | head   # 找出 /var 下最占空间的目录
+find / -xdev -size +500M 2&gt; /dev/null         # 查找大于 500MB 的文件
+lsof | grep deleted                     # 已被删除但仍被进程占用的文件
+
+# 端口与进程
+ss -tulnp | grep 8080                   # 查看端口被哪个进程占用
+lsof -i:8080                            # 另一种查看方法
+pkill -f "脚本名或完整命令行"             # 按完整命令行匹配并结束进程
+
+# 内存与负载
+free -h                                 # available 列才是真正可用的内存
+dmesg | grep -i oom                     # 查看是否有进程因内存不足被结束
+uptime                                  # 最后三个数是最近 1、5、15 分钟的平均负载</div>
+          <ul>
+            <li>平均负载持续超过 CPU 核数时（核数用 <code class="inl">nproc</code> 查看），说明系统过载</li>
+            <li>日志文件被删除后磁盘空间没有释放，是因为进程仍然打开着这个文件；重启对应的服务即可释放</li>
+            <li>在 <code class="inl">top</code> 中按 <code class="inl">M</code> 按内存排序，按 <code class="inl">P</code> 按 CPU 排序</li>
+          </ul>
+        </div>
+        <div class="blk">
+          <h4>常见报错速查 <span class="tag t-key">收藏</span></h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>报错信息</th><th>常见原因</th><th>解决办法</th></tr></thead>
+            <tbody>
+              <tr><td><code>Permission denied</code></td><td>没有权限</td><td>用 sudo 执行，或修改文件权限与属主</td></tr>
+              <tr><td><code>command not found</code></td><td>软件没有安装，或命令不在 PATH 中</td><td>安装软件；检查拼写；检查 PATH</td></tr>
+              <tr><td><code>No such file or directory</code></td><td>路径写错；脚本在 Windows 下编辑过，带有 Windows 换行符</td><td>逐级确认路径；执行 <code>sed -i 's/\r$//' 脚本</code></td></tr>
+              <tr><td><code>Connection refused</code></td><td>目标端口上没有程序在监听</td><td>启动服务，核对 IP 和端口</td></tr>
+              <tr><td><code>Connection timed out</code></td><td>网络不通或被防火墙拦截</td><td>用 ping 逐段测试；检查安全组和 ufw 规则</td></tr>
+              <tr><td><code>No space left on device</code></td><td>磁盘空间或 inode 已用尽</td><td><code>df -h</code>、<code>df -i</code>，再清理文件</td></tr>
+              <tr><td><code>Text file busy</code></td><td>程序正在运行时被覆盖</td><td>先停止程序，再替换文件</td></tr>
+              <tr><td><code>Read-only file system</code></td><td>文件系统因出错被设为只读</td><td>备份数据后执行 <code>fsck</code> 检查磁盘</td></tr>
+              <tr><td><code>Too many open files</code></td><td>打开的文件数超过了系统限制</td><td>用 <code>ulimit -n</code> 查看并调大上限</td></tr>
+              <tr><td><code>Syntax error: unexpected end of file</code></td><td>脚本中缺少 <code>fi</code>、<code>done</code>、<code>esac</code> 或引号没有闭合</td><td>用 <code>bash -n 脚本名</code> 定位语法错误</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter adv" id="a8" open>
+      <summary><span class="idx">A8</span>Shell 进阶 <span class="sum-sub">数组 · 字符串处理 · 选项解析 · 调试与规范</span><span class="tag t-new">拓展</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>数组</h4>
+          <div class="cmd">arr=(apple banana cherry)         # 定义数组，元素之间用空格分隔
+echo ${arr[0]} ${arr[2]}          # 取元素，下标从 0 开始
+echo ${arr[@]}                    # 输出全部元素
+echo ${#arr[@]}                   # 元素个数
+arr+=("date")                     # 追加一个元素
+for f in "${arr[@]}"; do echo "$f"; done    # 遍历数组</div>
+        </div>
+        <div class="blk">
+          <h4>字符串处理 <span class="tag t-key">高频</span></h4>
+          <div class="cmd">s=/var/log/app.log
+echo ${#s}              # 字符串长度
+echo ${s:0:4}           # 截取：从第 0 个字符开始取 4 个，得到 /var
+echo ${s#*/}            # 删除最短的 */ 前缀，得到 var/log/app.log
+echo ${s##*/}           # 删除最长的 */ 前缀，得到 app.log（取文件名）
+echo ${s%.*}            # 删除最短的 . 后缀，得到 /var/log/app（去掉扩展名）
+echo ${s%%.*}           # 删除最长的 . 后缀
+echo ${s/log/LOG}       # 替换第一处
+echo ${s//o/0}          # 替换全部
+echo ${s^^}             # 全部转为大写（,, 为转小写）</div>
+          <p>记忆方法：<code class="inl">#</code> 从开头开始删除，<code class="inl">%</code> 从末尾开始删除；单个符号是最短匹配，两个是最长匹配。</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>写法</th><th>含义</th><th>典型用途</th></tr></thead>
+            <tbody>
+              <tr><td><code>${name:-默认值}</code></td><td>变量为空时使用默认值</td><td><code>port=${1:-8080}</code></td></tr>
+              <tr><td><code>${name:?提示}</code></td><td>变量为空时输出提示并退出脚本</td><td>校验必须提供的参数</td></tr>
+              <tr><td><code>${name:+有值}</code></td><td>变量非空时返回“有值”，否则返回空</td><td>判断变量是否已设置</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="blk">
+          <h4>解析命令行选项：getopts</h4>
+          <p>让脚本支持 <code class="inl">./demo.sh -n tom -v file.txt</code> 这样的用法：</p>
+          <pre>#!/bin/bash
+usage(){ echo "用法: $0 [-n 名字] [-v] 文件"; exit 1; }
+name=default; verbose=0
+while getopts "n:vh" opt; do     # 选项字母后带冒号，表示该选项需要一个参数
+  case $opt in
+    n) name=$OPTARG ;;           # 选项后面带的参数保存在 OPTARG 中
+    v) verbose=1 ;;
+    h) usage ;;
+    *) usage ;;
+  esac
+done
+shift $((OPTIND-1))              # 移除已处理的选项，之后 $1 是文件参数
+echo "name=$name verbose=$verbose file=$1"</pre>
+        </div>
+        <div class="blk">
+          <h4>调试脚本</h4>
+          <div class="cmd">bash -n script.sh          # 只检查语法，不执行脚本
+bash -x script.sh           # 执行并显示每一条实际运行的命令
+set -x                       # 在脚本中开启跟踪
+set +x                       # 关闭跟踪
+sudo apt install shellcheck  # 安装静态检查工具
+shellcheck script.sh         # 检查脚本中的常见错误</div>
+          <div class="note blue">ShellCheck 对初学者特别有用，能直接指出没加引号的变量、未定义的变量等问题。</div>
+        </div>
+        <div class="blk">
+          <h4>让脚本更可靠 <span class="tag t-tip">规范</span></h4>
+          <p>在脚本开头加上一行 <code class="inl">set -euo pipefail</code>，可以让错误尽早暴露：</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>选项</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code>set -e</code></td><td>某条命令执行失败（返回值非 0）时，脚本立即退出</td></tr>
+              <tr><td><code>set -u</code></td><td>使用未定义的变量时报错，避免拼错变量名后仍然继续运行</td></tr>
+              <tr><td><code>set -o pipefail</code></td><td>管道中任何一个命令失败，整条管道都算失败</td></tr>
+            </tbody>
+          </table></div>
+          <p>某条命令允许失败时，写成 <code class="inl">cmd || true</code>。</p>
+        </div>
+        <div class="blk">
+          <h4>命令组合与后台任务</h4>
+          <div class="cmd">cmd1 &amp;&amp; cmd2        # 前一条执行成功才执行后一条
+cmd1 || cmd2        # 前一条执行失败才执行后一条
+cd /app || exit 1   # 进入目录失败就退出脚本
+( cd /tmp &amp;&amp; ls )    # 在子 shell 中执行，不改变当前 shell 的目录
+
+sleep 100 &amp;                 # 放到后台运行
+jobs                        # 查看后台任务
+fg %1                       # 调回前台，%1 是任务编号
+bg %1                       # 把暂停的任务放到后台继续运行
+nohup ./run.sh &gt; run.log 2&gt;&amp;1 &amp;    # 退出终端后仍然继续运行
+wait                        # 等待所有后台任务结束
+
+trap 'rm -f /tmp/lock.$$; echo 已清理' EXIT    # 脚本退出（包括出错和 Ctrl+C）时执行清理</div>
+        </div>
+        <div class="blk">
+          <h4>here document 与 printf</h4>
+          <div class="cmd"># here document：把多行文字直接写入文件，变量照常解析
+cat &lt;&lt;EOF &gt; note.txt
+当前用户: $(whoami)
+时间: $(date)
+EOF
+
+printf "%-10s %5d\n" apple 3      # 格式化输出：左对齐 10 位字符串、宽度为 5 的整数</div>
+        </div>
+        <div class="blk">
+          <h4>脚本模板</h4>
+          <p>写正式脚本时可以以这个模板开头：</p>
+          <pre>#!/bin/bash
+# 用途: 一句话说明脚本的功能
+set -euo pipefail
+
+usage(){ echo "用法: $0 &lt;参数&gt;"; exit 1; }
+log(){ echo "[$(date '+%F %T')] $*"; }
+
+[[ $# -ge 1 ]] || usage          # 参数不足时输出用法并退出
+
+main(){
+  log "开始处理: $1"
+}
+
+main "$@"</pre>
+          <div class="note"><code class="inl">$RANDOM</code> 生成 0 到 32767 之间的随机数；<code class="inl">date +%Y%m%d-%H%M%S</code> 生成形如 20261214-203000 的时间戳，常用来给备份文件命名。</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter adv" id="a9" open>
+      <summary><span class="idx">A9</span>场景速查表 <span class="sum-sub">遇到问题先查这里 · 危险命令</span><span class="tag t-key">查阅</span><span class="caret">›</span></summary>
+      <div class="chapter-body">
+        <div class="blk">
+          <h4>我要…… 该用什么命令？</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>场景</th><th>命令</th></tr></thead>
+            <tbody>
+              <tr><td>查找大于 100MB 的文件</td><td><code>find / -xdev -size +100M 2&gt; /dev/null</code></td></tr>
+              <tr><td>查找最近 1 天内修改过的文件</td><td><code>find . -mtime -1 -type f</code></td></tr>
+              <tr><td>查找包含某段文字的所有文件</td><td><code>grep -rn "关键字" 目录</code></td></tr>
+              <tr><td>查看某个目录占用的空间</td><td><code>du -sh 目录</code></td></tr>
+              <tr><td>比较两个文件的差异</td><td><code>diff -u 文件1 文件2</code></td></tr>
+              <tr><td>去掉文件中的重复行</td><td><code>sort 文件 | uniq &gt; 新文件</code></td></tr>
+              <tr><td>解压 zip 文件</td><td><code>unzip 文件.zip -d 目录</code></td></tr>
+              <tr><td>查看压缩包中的内容而不解压</td><td><code>tar -tzf 文件.tar.gz</code></td></tr>
+              <tr><td>打包时排除某些文件</td><td><code>tar --exclude='*.log' -czf 备份.tar.gz 目录</code></td></tr>
+              <tr><td>递归修改目录及其内容的属主</td><td><code>sudo chown -R 用户:组 目录</code></td></tr>
+              <tr><td>递归修改目录权限，但保留文件的可执行状态</td><td><code>chmod -R u=rwX,go=rX 目录</code></td></tr>
+              <tr><td>查看某个端口被哪个程序占用</td><td><code>sudo ss -tulnp | grep 端口</code></td></tr>
+              <tr><td>按名称结束进程</td><td><code>pkill -f 程序名</code></td></tr>
+              <tr><td>查看某个服务的最近日志</td><td><code>journalctl -u 服务名 -e</code></td></tr>
+              <tr><td>查看系统的开机时间与平均负载</td><td><code>uptime</code></td></tr>
+              <tr><td>查看本机的 IP 地址</td><td><code>hostname -I</code></td></tr>
+              <tr><td>从命令行下载文件</td><td><code>wget -c 链接</code></td></tr>
+              <tr><td>上传本地文件到服务器</td><td><code>scp 文件 用户@主机:/路径</code></td></tr>
+              <tr><td>备份整个目录到另一台机器</td><td><code>rsync -avz 目录/ 用户@主机:/备份路径/</code></td></tr>
+              <tr><td>让程序在退出终端后继续运行</td><td><code>nohup 程序 &gt; 日志 2&gt;&amp;1 &amp;</code></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="blk">
+          <h4>危险命令与好习惯 <span class="tag t-warn">务必阅读</span></h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>命令</th><th>风险</th></tr></thead>
+            <tbody>
+              <tr><td><code>rm -rf 目录</code></td><td>变量为空时会变成 <code>rm -rf /</code>，整个系统被删除</td></tr>
+              <tr><td><code>dd if=... of=/dev/sda</code></td><td>直接写磁盘设备会覆盖整块硬盘的数据</td></tr>
+              <tr><td><code>&gt; 文件</code></td><td>一个大于号就会把文件内容清空</td></tr>
+              <tr><td><code>chmod -R 777 目录</code></td><td>所有用户都能修改这些文件，留下严重的安全隐患</td></tr>
+              <tr><td><code>curl 链接 | bash</code></td><td>直接执行网上的脚本，脚本内容未知</td></tr>
+              <tr><td><code>rsync --delete</code> 写反方向</td><td>会把有数据的一侧删成空目录</td></tr>
+            </tbody>
+          </table></div>
+          <ul>
+            <li>删除或覆盖前，先用 <code class="inl">ls</code> 或 <code class="inl">echo</code> 确认变量展开后的实际值</li>
+            <li>在脚本中给变量加引号，写成 <code class="inl">rm -rf "$dir"</code></li>
+            <li>修改系统文件之前先备份：执行 <code class="inl">sudo cp 文件 文件.bak</code></li>
+            <li>重要操作之前先做快照或备份，虚拟机可以提前拍一个快照</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
     <!-- ============ RECAP ============ -->
     <details class="chapter" id="recap" open>
-      <summary><span class="idx">★</span>考前速记清单 <span class="sum-sub">7 条核心线索</span><span class="caret">›</span></summary>
+      <summary><span class="idx">★</span>考前速记清单 <span class="sum-sub">8 条核心线索</span><span class="caret">›</span></summary>
       <div class="chapter-body">
         <div class="blk">
           <h4>一页纸复习提纲</h4>
@@ -1046,8 +1821,9 @@ ifconfig ens33 | awk -F " " '/inet /{print $2}'   # 切割 IP</div>
             <li><b>vim 三模式</b>：一般模式（复制删除粘贴）→ 编辑模式（i/a/o）→ 指令模式（:wq / :q! / 查找替换）。</li>
             <li><b>Shell 编程</b>：变量（<code class="inl">$n</code>/<code class="inl">$#</code>/<code class="inl">$*</code>/<code class="inl">$@</code>/<code class="inl">$?</code>）、条件判断 <code class="inl">[ ]</code>、if/case/for/while、函数、read。</li>
             <li><b>正则</b>：<code class="inl">^ $ . * [] \</code> 六个特殊字符 + 经典邮箱/手机号。</li>
+            <li><b>实战拓展</b>（教材之外）：重定向 <code class="inl">2&gt;&amp;1</code>、<code class="inl">sed -i</code> 替换、<code class="inl">sort | uniq -c</code> 统计、<code class="inl">xargs</code> 传参、PATH 写入 <code class="inl">~/.bashrc</code>、<code class="inl">ss</code> 查端口、<code class="inl">journalctl</code> 看日志、umask 与特殊权限、<code class="inl">set -euo pipefail</code>。</li>
           </ol>
-          <div class="note blue">复习建议：先用顶部搜索框过一遍带「重点」标记的章节，再回来看这份清单查漏补缺。</div>
+          <div class="note blue">复习建议：先用顶部搜索框过一遍带「重点」标记的章节，再回来看这份清单查漏补缺；前 7 条对应考试范围，第 8 条是实际使用 Linux 时最常用的内容。</div>
         </div>
       </div>
     </details>
@@ -1081,6 +1857,28 @@ ifconfig ens33 | awk -F " " '/inet /{print $2}'   # 切割 IP</div>
 
 <button class="top-btn" id="topBtn" title="返回顶部">↑</button>
 <div class="copy-toast" id="copyToast">已复制到剪贴板</div>
+
+<div class="modal" id="kbdHelp" hidden role="dialog" aria-label="快捷键说明">
+  <div class="modal-box">
+    <button class="modal-close" id="helpClose" title="关闭">✕</button>
+    <h3>键盘快捷键</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>按键</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>/</kbd></td><td>跳到搜索框</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>搜索状态下跳到下一处匹配</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>清空搜索或关闭本窗口</td></tr>
+        <tr><td><kbd>T</kbd></td><td>切换深色 / 浅色主题</td></tr>
+        <tr><td><kbd>E</kbd></td><td>展开或收起全部章节</td></tr>
+        <tr><td><kbd>?</kbd></td><td>打开本窗口</td></tr>
+        <tr><td><kbd>1</kbd> – <kbd>4</kbd> / <kbd>A</kbd> – <kbd>D</kbd></td><td>闯关答题中选择答案</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>记忆卡片翻转</td></tr>
+        <tr><td><kbd>1</kbd> / <kbd>2</kbd></td><td>记忆卡片标记“还不熟” / “记住了”</td></tr>
+      </tbody>
+    </table></div>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:0">每章标题右侧的 ○ 可以把该章标记为“已掌握”，学习进度保存在当前浏览器中。</p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1302,7 +2100,40 @@ ifconfig ens33 | awk -F " " '/inet /{print $2}'   # 切割 IP</div>
     {c:'文本处理',q:'管道符 | 的作用是？',o:['把前一个命令的输出作为后一个命令的输入','同时执行两个命令','把输出重定向到文件','后台运行命令'],a:0,e:'管道把前一条命令的标准输出接到后一条命令的标准输入，如 ps -ef | grep nginx。'},
     {c:'文本处理',q:'统计文件中包含 root 的行数，应使用？',o:['grep -c root /etc/passwd','wc -c /etc/passwd','grep -n root /etc/passwd','wc -l /etc/passwd'],a:0,e:'grep -c 统计匹配行数；wc -l 统计文件总行数；wc -c 统计字节数。'},
     {c:'文本处理',q:'正则表达式 ^abc$ 表示？',o:['包含 abc 的行','以 abc 开头的行','整行恰好是 abc','以 abc 结尾的行'],a:2,e:'^ 锚定行首，$ 锚定行尾，两者同时使用要求整行完全匹配 abc。'},
-    {c:'文本处理',q:'扩展正则中 + 表示？',o:['前一个字符出现零次或多次','前一个字符出现一次或多次','行首','任意单个字符'],a:1,e:'* 是零次或多次，+ 是一次或多次，? 是零次或一次；基础 grep 中 + 需写成 \\+ 或改用 grep -E。'}
+    {c:'文本处理',q:'扩展正则中 + 表示？',o:['前一个字符出现零次或多次','前一个字符出现一次或多次','行首','任意单个字符'],a:1,e:'* 是零次或多次，+ 是一次或多次，? 是零次或一次；基础 grep 中 + 需写成 \\+ 或改用 grep -E。'},
+    {c:'进阶实战',q:'在终端按 Ctrl + R 的作用是？',o:['清空当前行','搜索历史命令','撤销上一步操作','删除光标前一个单词'],a:1,e:'Ctrl+R 输入关键字即可搜索历史命令，继续按 Ctrl+R 向前翻，回车执行。'},
+    {c:'进阶实战',q:'sudo !! 的作用是？',o:['重新执行上一条命令，并以 root 身份运行','删除上一条命令的历史记录','重启 sudo 服务','查看 sudo 的使用说明'],a:0,e:'!! 表示上一条命令，常用于忘记加 sudo 的时候。'},
+    {c:'进阶实战',q:'命令 cmd > out.log 2>&1 的效果是？',o:['只把错误输出写入 out.log','正常输出和错误输出都写入 out.log','正常输出写入 out.log，错误输出显示在屏幕上','把 out.log 作为 cmd 的输入'],a:1,e:'2>&1 让错误输出跟随标准输出，此时标准输出已指向 out.log。注意 2>&1 要写在 > out.log 之后。'},
+    {c:'进阶实战',q:'echo "$HOME" 和 echo \'$HOME\' 的输出有什么区别？',o:['两者输出相同','双引号输出家目录路径，单引号原样输出 $HOME','单引号输出家目录路径，双引号原样输出 $HOME','双引号会报错'],a:1,e:'双引号会解析变量，单引号内的内容原样保留。'},
+    {c:'进阶实战',q:'ls nofile 2>/dev/null 的效果是？',o:['在 /dev/null 中创建文件','只显示正常结果，不显示错误信息','把结果保存到 nofile','命令不会执行'],a:1,e:'/dev/null 是一个丢弃所有写入内容的设备文件，常用来屏蔽错误输出。'},
+    {c:'进阶实战',q:'命令 tee 的作用是？',o:['把输出同时显示在屏幕上并写入文件','合并两个文件','删除重复行','对输出排序'],a:0,e:'cmd | tee out.log 既能看到输出，又能保存一份。'},
+    {c:'进阶实战',q:'把文件 file 中所有的 old 替换为 new，并直接修改文件，应使用？',o:['sed \'s/old/new/\' file','sed -n \'s/old/new/g\' file','sed -i \'s/old/new/g\' file','grep \'old/new/g\' file'],a:2,e:'-i 表示直接修改文件，g 表示替换每行中的全部匹配。不加 -i 时只显示结果，不改动文件。'},
+    {c:'进阶实战',q:'使用 uniq -c 统计每种行出现的次数前，通常要先执行 sort，原因是？',o:['sort 会自动删除空行','uniq 只合并相邻的重复行','uniq 不能单独使用','sort 会让统计速度更快'],a:1,e:'不排序时，相同内容若不相邻就不会被合并，统计结果会偏小。'},
+    {c:'进阶实战',q:'xargs 的作用是？',o:['把标准输入转换成命令行参数','给文件排序','压缩文件','后台执行命令'],a:0,e:'管道传递的是标准输入，而 rm、cp 等命令只接受参数，xargs 负责在两者之间转换。'},
+    {c:'进阶实战',q:'find . -name "*.txt" | xargs rm 在文件名含有空格时会出错，正确的写法是？',o:['find . -name "*.txt" -print0 | xargs -0 rm','find . -name "*.txt" | xargs -9 rm','find . -name "*.txt" | xargs --force rm','find . -name "*.txt" | xargs -s rm'],a:0,e:'-print0 用空字符分隔文件名，-0 表示按空字符切分，这样文件名中的空格不会被当作分隔符。'},
+    {c:'进阶实战',q:'让自定义的别名 ll 在重新打开终端后仍然有效，应当？',o:['每次打开终端时重新输入一遍','把 alias 命令写入 ~/.bashrc','把 alias 命令写入脚本文件','使用 export ll 命令'],a:1,e:'~/.bashrc 在每次打开终端时都会加载，写入其中的别名会自动生效，修改后用 source ~/.bashrc 即可立即生效。'},
+    {c:'进阶实战',q:'type 命令的作用是？',o:['查看文件类型','判断命令是内建命令、别名还是外部程序','显示文件内容','查看终端类型'],a:1,e:'type cd 显示 cd 是 shell 内建命令；which 用于查找外部命令的路径。'},
+    {c:'进阶实战',q:'把 ~/bin 加入 PATH 且不影响原有路径，正确的写法是？',o:['export PATH=$HOME/bin','export PATH=$PATH:$HOME/bin','export PATH=$HOME/bin:$PATH:$HOME/bin','PATH=~/bin'],a:1,e:'缺少 $PATH: 会覆盖原有的 PATH，导致系统命令无法找到。'},
+    {c:'进阶实战',q:'ss -tulnp 中 -l 的含义是？',o:['显示监听时长','只显示处于监听状态的端口','按字母排序','显示连接数'],a:1,e:'-t TCP、-u UDP、-l 监听、-n 数字显示、-p 显示进程。'},
+    {c:'进阶实战',q:'需要多次把一个大目录同步到另一台服务器，最合适的是？',o:['scp -r','rsync -avz','cp -r','ftp'],a:1,e:'rsync 只传输有变化的部分，重复同步时比 scp 快得多。'},
+    {c:'进阶实战',q:'scp 指定 SSH 端口 2222，应使用？',o:['scp -p 2222','scp -P 2222','scp --port=2222 ssh','scp 2222'],a:1,e:'scp 指定端口用大写 P；小写 -p 表示保留文件的修改时间等属性。'},
+    {c:'进阶实战',q:'安装从官网下载的 .deb 安装包，应使用？',o:['sudo apt install 包名.deb','sudo dpkg -i 包名.deb','sudo snap install 包名.deb','bash 包名.deb'],a:1,e:'dpkg -i 安装 deb 包，缺少依赖时再用 sudo apt -f install 补齐。'},
+    {c:'进阶实战',q:'修改了 /etc/systemd/system/myapp.service 文件后，必须执行？',o:['sudo systemctl reboot','sudo systemctl daemon-reload','sudo systemctl stop myapp','sudo apt update'],a:1,e:'daemon-reload 让 systemd 重新读取配置文件，之后再 restart 服务。'},
+    {c:'进阶实战',q:'umask 为 0022 时，新建目录的默认权限是？',o:['644','755','666','777'],a:1,e:'目录的最大权限 777 减去 022 等于 755；新建文件是 666 减去 022 等于 644。'},
+    {c:'进阶实战',q:'/tmp 目录权限 1777 中最前面的 1 表示？',o:['SUID','SGID','Sticky','所有人可读'],a:2,e:'Sticky 位使目录中的文件只能被其属主删除，防止不同用户互相删除文件。'},
+    {c:'进阶实战',q:'su 与 sudo 的主要区别是？',o:['su 需要输入 root 的密码，sudo 输入当前用户自己的密码','sudo 需要输入 root 的密码','su 只能切换到普通用户','两者完全相同'],a:0,e:'sudo 按 /etc/sudoers 中的配置授权，并且会记录日志，是多用户环境下的推荐做法。'},
+    {c:'进阶实战',q:'服务启动失败后，查看该服务详细日志的命令是？',o:['journalctl -u 服务名 -e','ls -l 服务名','df -h','uname -a'],a:0,e:'先用 systemctl status 看状态，再用 journalctl -u 服务名 -e 看详细原因。'},
+    {c:'进阶实战',q:'磁盘空间已满，但 du 找不到大文件，可能的原因是？',o:['文件系统损坏','被删除的文件仍被进程占用，空间尚未释放','内存不足','inode 太多'],a:1,e:'进程仍然打开着已删除的文件时，空间不会释放。用 lsof | grep deleted 查看，重启对应服务即可释放。'},
+    {c:'进阶实战',q:'uptime 输出末尾的三个数表示？',o:['用户数、进程数、CPU 数','最近 1、5、15 分钟的平均负载','最近三次开机时间','内存使用率'],a:1,e:'平均负载持续超过 CPU 核数时说明系统过载，核数可用 nproc 查看。'},
+    {c:'进阶实战',q:'bash -x script.sh 的作用是？',o:['只检查语法','执行脚本并显示每条实际运行的命令','以 root 身份执行','压缩脚本'],a:1,e:'-x 用于跟踪执行过程；-n 只做语法检查。'},
+    {c:'进阶实战',q:'脚本开头的 set -e 的作用是？',o:['显示调试信息','某条命令执行失败时脚本立即退出','导出所有变量','忽略所有错误'],a:1,e:'-e 让错误尽早暴露；-u 在使用未定义变量时报错；-o pipefail 让管道中任一命令失败时整体算失败。'},
+    {c:'进阶实战',q:'ShellCheck 工具的用途是？',o:['检查系统安全漏洞','静态检查 Shell 脚本中的常见错误','压缩脚本文件','测试网络连接'],a:1,e:'shellcheck script.sh 能指出没加引号的变量、未定义的变量等问题。'},
+    {c:'进阶实战',q:'变量 s=/var/log/app.log，echo ${s##*/} 的输出是？',o:['/var/log/','app.log','/var/log/app','log'],a:1,e:'## 删除最长的 */ 前缀，得到文件名。${s%.*} 则删除最短的 . 后缀，得到 /var/log/app。'},
+    {c:'进阶实战',q:'echo ${name:-默认值} 的含义是？',o:['name 等于默认值','name 为空时输出默认值，否则输出 name 的值','name 不为空时报错','删除变量 name'],a:1,e:':- 用于设置默认值，如 port=${1:-8080}。${name:?提示} 在变量为空时输出提示并退出。'},
+    {c:'进阶实战',q:'cmd1 && cmd2 的执行规则是？',o:['两条命令总是依次执行','cmd1 执行成功才执行 cmd2','cmd1 执行失败才执行 cmd2','两条命令同时执行'],a:1,e:'|| 相反：前一条执行失败才执行后一条，如 cd /app || exit 1。'},
+    {c:'进阶实战',q:'getopts "n:vh" 中，n 后面的冒号表示？',o:['n 是最后一个选项','n 这个选项需要带一个参数','n 是必填选项','n 的默认值是冒号'],a:1,e:'带参数的选项，其值保存在变量 OPTARG 中。'},
+    {c:'进阶实战',q:'trap \'rm -f /tmp/lock.$$\' EXIT 的作用是？',o:['脚本开始时创建锁文件','脚本退出时删除临时文件','出现错误时重试','锁定脚本防止重复运行'],a:1,e:'EXIT 在脚本结束时触发，包括正常结束、出错和按 Ctrl+C 中断的情况。'},
+    {c:'进阶实战',q:'让程序在退出终端后仍然继续运行，应使用？',o:['nohup 程序 &','fg 程序','jobs','exit 程序'],a:0,e:'nohup 让程序忽略挂断信号，& 放到后台运行，通常配合重定向把输出写入日志。'}
   ];
 
   /* ================= 命令填空 ================= */
@@ -1324,7 +2155,20 @@ ifconfig ens33 | awk -F " " '/inet /{print $2}'   # 切割 IP</div>
     {q:'用 cut 以冒号为分隔符，取 /etc/passwd 每行第 2 到第 4 列',a:['cut -d: -f2-4 /etc/passwd',"cut -d':' -f2-4 /etc/passwd",'cut -d: -f 2-4 /etc/passwd'],h:'-d 分隔符，-f 字段范围',e:'cut -d: -f2-4 /etc/passwd'},
     {q:'输出环境变量 PATH 的值',a:['echo $PATH','echo ${PATH}'],h:'echo 加 $变量名',e:'echo $PATH'},
     {q:'写条件表达式：判断变量 a 是否大于变量 b（用 [ ]）',a:['[ $a -gt $b ]'],h:'整数比较用 -gt',e:'[ $a -gt $b ]'},
-    {q:'用命令替换把 whoami 的输出赋给变量 user',a:['user=$(whoami)','user=`whoami`'],h:'$() 或反引号',e:'user=$(whoami)'}
+    {q:'用命令替换把 whoami 的输出赋给变量 user',a:['user=$(whoami)','user=`whoami`'],h:'$() 或反引号',e:'user=$(whoami)'},
+    {q:'把 file 中所有的 old 替换为 new，并直接修改文件',a:["sed -i 's/old/new/g' file",'sed -i "s/old/new/g" file','sed -i s/old/new/g file'],h:'sed 加 -i，替换写法 s/旧/新/g',e:"sed -i 's/old/new/g' file"},
+    {q:'统计 file 中每种行出现的次数，并按次数从多到少排列',a:['sort file | uniq -c | sort -rn'],h:'先 sort，再 uniq -c，最后按次数逆序排序',e:'sort file | uniq -c | sort -rn'},
+    {q:'只打印 file 的第 5 到 10 行',a:["sed -n '5,10p' file",'sed -n "5,10p" file','sed -n 5,10p file'],h:'sed -n 加上行号范围和 p',e:"sed -n '5,10p' file"},
+    {q:'把 file 中的小写字母全部转为大写',a:["tr 'a-z' 'A-Z' < file",'tr a-z A-Z < file',"tr '[:lower:]' '[:upper:]' < file"],h:'tr 加上输入重定向',e:"tr 'a-z' 'A-Z' < file"},
+    {q:'查看当前系统正在监听的端口',a:['ss -tulnp','ss -tlnp','ss -tuln','ss -lntup','sudo ss -tulnp','netstat -tulnp'],h:'ss 命令，选项 -t -u -l -n -p',e:'ss -tulnp'},
+    {q:'查看 nginx 服务最近的日志',a:['journalctl -u nginx','journalctl -u nginx -e','journalctl -u nginx.service','journalctl -u nginx -f'],h:'journalctl -u 服务名',e:'journalctl -u nginx'},
+    {q:'查看目录 /var 下各子目录占用的空间',a:['du -h --max-depth=1 /var','du -h -d 1 /var','du --max-depth=1 -h /var','du -d 1 -h /var'],h:'du 加 --max-depth=1',e:'du -h --max-depth=1 /var'},
+    {q:'定义别名 ll，使其等于 ls -alF',a:["alias ll='ls -alF'",'alias ll="ls -alF"','alias ll=ls -alF'],h:'alias 名称=命令',e:"alias ll='ls -alF'"},
+    {q:'对脚本 test.sh 只检查语法，不执行',a:['bash -n test.sh','bash -n ./test.sh'],h:'bash -n',e:'bash -n test.sh'},
+    {q:'执行脚本 debug.sh，并显示每条实际运行的命令',a:['bash -x debug.sh','bash -x ./debug.sh'],h:'bash -x',e:'bash -x debug.sh'},
+    {q:'输出变量 s 的字符串长度',a:['echo ${#s}','echo "${#s}"'],h:'${#变量名}',e:'echo ${#s}'},
+    {q:'输出路径变量 s 中的文件名（去掉目录部分）',a:['echo ${s##*/}','echo "${s##*/}"'],h:'${s##*/} 删除最长的 */ 前缀',e:'echo ${s##*/}'},
+    {q:'查看当前的 umask 值',a:['umask'],h:'umask',e:'umask'}
   ];
 
   /* ================= 记忆卡片 ================= */
@@ -1348,7 +2192,20 @@ ifconfig ens33 | awk -F " " '/inet /{print $2}'   # 切割 IP</div>
     {t:'awk 内置变量',d:'NR 当前行号、NF 当前行字段数、$0 整行、$1~$n 各列、FILENAME 当前文件名；-F 指定分隔符。'},
     {t:'cut 常用参数',d:'-d 指定分隔符，-f 指定字段（-f1、-f2-4），-c 按字符切分。例：cut -d: -f1 /etc/passwd。'},
     {t:'grep 常用参数',d:'-n 显示行号、-i 忽略大小写、-v 反向匹配、-c 统计匹配行数、-r 递归目录、-E 扩展正则。'},
-    {t:'正则六个特殊字符',d:'^ 行首、$ 行尾、. 任意单字符、* 前字符零次或多次、[] 字符集合、\\ 转义；扩展正则另有 +（一次或多次）、?（零次或一次）。'}
+    {t:'正则六个特殊字符',d:'^ 行首、$ 行尾、. 任意单字符、* 前字符零次或多次、[] 字符集合、\\ 转义；扩展正则另有 +（一次或多次）、?（零次或一次）。'},
+    {t:'2>&1',d:'把标准错误（2）重定向到标准输出（1）当前指向的位置。cmd > all.log 2>&1 把正常输出和错误输出写入同一个文件，要写在 > 文件 之后。'},
+    {t:'sed -i',d:'直接修改文件本身，不加 -i 只在屏幕上显示结果。-i.bak 在修改的同时保留备份。'},
+    {t:'sort | uniq -c',d:'先排序，再统计每种相邻行出现的次数，后面常接 sort -rn 按次数从多到少排列。'},
+    {t:'xargs',d:'把标准输入转换成命令行参数，传给后面的命令。rm、cp 等只接受参数，所以要配合 xargs 使用。'},
+    {t:'~/.bashrc',d:'当前用户每次打开终端时加载的配置文件。别名、PATH 等个人设置写在这里，修改后用 source ~/.bashrc 生效。'},
+    {t:'ss -tulnp',d:'查看正在监听的端口：-t TCP、-u UDP、-l 监听、-n 数字显示、-p 显示进程。'},
+    {t:'rsync',d:'-avz 增量同步，只传输有变化的部分。--delete 使目标目录与源目录完全一致，源和目标写反会造成数据丢失。'},
+    {t:'umask',d:'新建文件的默认权限为 666 减去 umask，目录为 777 减去 umask。umask 为 022 时分别是 644 和 755。'},
+    {t:'SUID / SGID / Sticky',d:'数字分别为 4、2、1。SUID：执行者临时获得文件属主的权限；SGID：目录中新建的文件继承目录的属组；Sticky：只有属主能删除文件，如 /tmp。'},
+    {t:'journalctl -u 服务名',d:'查看某个服务的日志。-f 实时跟踪，-e 跳到末尾，-p err 只看错误级别。'},
+    {t:'set -euo pipefail',d:'写在脚本开头：-e 命令失败即退出，-u 使用未定义的变量时报错，pipefail 管道中任一命令失败即整体失败。'},
+    {t:'${s##*/} 与 ${s%.*}',d:'${s##*/} 删除最长的 */ 前缀，得到文件名；${s%.*} 删除最短的 . 后缀，去掉扩展名。'},
+    {t:'&& 与 ||',d:'cmd1 && cmd2：前者成功才执行后者；cmd1 || cmd2：前者失败才执行后者。'}
   ];
 
   var panelChoice=document.getElementById('panel-choice');
@@ -1374,7 +2231,7 @@ ifconfig ens33 | awk -F " " '/inet /{print $2}'   # 切割 IP</div>
   });
 
   /* ================= 闯关答题 ================= */
-  var CATS=['全部','基础与目录','文件与权限','命令与进程','Shell 语法','文本处理'];
+  var CATS=['全部','基础与目录','文件与权限','命令与进程','Shell 语法','文本处理','进阶实战'];
   var choice={cat:'全部',count:10,pool:[],idx:0,score:0,wrong:[],locked:false,mode:'setup'};
 
   function renderChoiceSetup(){
@@ -1696,6 +2553,147 @@ ifconfig ens33 | awk -F " " '/inet /{print $2}'   # 切割 IP</div>
   });
 
   renderChoiceSetup();
+})();
+</script>
+<script>
+(function(){
+  var $=function(s,el){return (el||document).querySelector(s);};
+  var $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  };
+  function isTyping(){
+    var tag=(document.activeElement && document.activeElement.tagName)||'';
+    return tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
+  }
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  /* ---- chapter order & titles ---- */
+  var details=$$('details.chapter');
+  var quiz=document.getElementById('quiz');
+  var ORDER=details.map(function(d){return d.id;});
+  if(quiz) ORDER.push('quiz');
+  var TITLES={};
+  $$('.nav-link').forEach(function(a){
+    var t=a.textContent;
+    var n=a.querySelector('.n'), tag=a.querySelector('.tag');
+    if(n) t=t.replace(n.textContent,'');
+    if(tag) t=t.replace(tag.textContent,'');
+    TITLES[a.getAttribute('data-target')]=t.trim();
+  });
+  function go(id){
+    var el=document.getElementById(id);
+    if(!el) return;
+    if(el.tagName==='DETAILS') el.open=true;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  /* ---- prev / next pager ---- */
+  ORDER.forEach(function(id,i){
+    var el=document.getElementById(id);
+    var body=el.querySelector('.chapter-body')||el.querySelector('.quiz-body');
+    if(!body) return;
+    var pager=document.createElement('div');
+    pager.className='pager';
+    var prev=ORDER[i-1], next=ORDER[i+1], html='';
+    if(prev) html+='<a href="#'+prev+'" class="prev" data-go="'+prev+'" title="'+esc(TITLES[prev]||'')+'">‹ 上一章：'+esc(TITLES[prev]||'')+'</a>';
+    if(next) html+='<a href="#'+next+'" class="next" data-go="'+next+'" title="'+esc(TITLES[next]||'')+'">下一章：'+esc(TITLES[next]||'')+' ›</a>';
+    pager.innerHTML=html;
+    el.appendChild(pager);
+  });
+
+  /* ---- mastery check ---- */
+  var mastered=store.get('lh-mastered',[]);
+  if(!Array.isArray(mastered)) mastered=[];
+  var spNum=document.getElementById('spNum'), spBar=document.getElementById('spBar'), spTotal=document.getElementById('spTotal');
+  var learnable=details.filter(function(d){return d.id!=='recap';});
+  function refreshMastery(){
+    $$('.nav-link').forEach(function(a){a.classList.toggle('done',mastered.indexOf(a.getAttribute('data-target'))!==-1);});
+    $$('.chk').forEach(function(b){b.setAttribute('aria-pressed',mastered.indexOf(b.getAttribute('data-ch'))!==-1?'true':'false');});
+    var total=learnable.length, done=learnable.filter(function(d){return mastered.indexOf(d.id)!==-1;}).length;
+    if(spNum) spNum.textContent=done;
+    if(spTotal) spTotal.textContent=total;
+    if(spBar) spBar.style.width=(total?done/total*100:0)+'%';
+  }
+  learnable.forEach(function(d){
+    var sum=d.querySelector('summary'); if(!sum) return;
+    var caret=sum.querySelector('.caret');
+    var b=document.createElement('button');
+    b.type='button'; b.className='chk'; b.setAttribute('data-ch',d.id);
+    b.title='标记为已掌握';
+    b.innerHTML='<span class="t">已掌握</span>';
+    sum.insertBefore(b,caret);
+    sum.classList.add('has-chk');
+    sum.addEventListener('click',function(e){
+      var btn=e.target.closest('.chk');
+      if(!btn) return;
+      e.preventDefault();
+      var id=d.id, i=mastered.indexOf(id);
+      if(i===-1) mastered.push(id); else mastered.splice(i,1);
+      store.set('lh-mastered',mastered);
+      refreshMastery();
+    });
+  });
+  refreshMastery();
+  var resetProgress=document.getElementById('resetProgress');
+  if(resetProgress) resetProgress.addEventListener('click',function(){mastered=[];store.set('lh-mastered',[]);refreshMastery();});
+
+  /* ---- jump links (e.g. from intro to quick reference) ---- */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a.jump, .pager a');
+    if(a){e.preventDefault();go(a.getAttribute('data-go')||a.getAttribute('href').slice(1));}
+  });
+
+  /* ---- keyboard help & global shortcuts ---- */
+  var help=document.getElementById('kbdHelp');
+  function toggleHelp(show){ help.hidden=(show===undefined)?!help.hidden:!show; }
+  document.getElementById('helpBtn').addEventListener('click',function(){toggleHelp(true);});
+  document.getElementById('helpClose').addEventListener('click',function(){toggleHelp(false);});
+  help.addEventListener('click',function(e){if(e.target===help) toggleHelp(false);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && !help.hidden){toggleHelp(false);return;}
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    if(isTyping()) return;
+    if(e.key==='?'){e.preventDefault();toggleHelp();return;}
+    if(!help.hidden) return;
+    var k=e.key.toLowerCase();
+    if(k==='t'){e.preventDefault();document.getElementById('themeBtn').click();}
+    else if(k==='e'){e.preventDefault();document.getElementById('expandBtn').click();}
+  });
+
+  /* ---- mobile: close sidebar when tapping the page ---- */
+  var sidebar=document.getElementById('sidebar'), menuBtn=document.getElementById('menuBtn');
+  var hdr=document.querySelector('header');
+  function fitHeader(){
+    if(hdr) document.documentElement.style.setProperty('--hd',hdr.offsetHeight+'px');
+  }
+  fitHeader();
+  window.addEventListener('resize',fitHeader);
+  document.addEventListener('click',function(e){
+    if(!sidebar.classList.contains('open')) return;
+    if(e.target.closest('#sidebar')||e.target.closest('#menuBtn')) return;
+    sidebar.classList.remove('open');
+  });
+
+  /* ---- resume reading ---- */
+  var resumeBtn=document.getElementById('resumeBtn');
+  var cur='', ticking=false;
+  function saveCur(){
+    cur='';
+    details.forEach(function(ch){ if(ch.getBoundingClientRect().top<170) cur=ch.id; });
+  }
+  window.addEventListener('scroll',function(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){saveCur();store.set('lh-last',cur);ticking=false;});
+  },{passive:true});
+  saveCur();
+  var last=store.get('lh-last','');
+  if(!cur && last && TITLES[last]){
+    resumeBtn.textContent='↩ 继续上次：'+TITLES[last];
+    resumeBtn.classList.add('show');
+    resumeBtn.addEventListener('click',function(){go(last);});
+  }
 })();
 </script>
 </body>

@@ -284,9 +284,6 @@ summary.has-chk .caret{margin-left:6px}
 kbd{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:12px;background:var(--surface-2);border:1px solid var(--border);
   border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text)}
 
-.resume-btn{display:none;border:1px solid var(--shell);background:var(--shell-soft);color:var(--shell);border-radius:9px;padding:8px 12px;
-  cursor:pointer;font-size:13px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit}
-.resume-btn.show{display:inline-block;animation:fadeIn .3s ease}
 a.plain,button.plain{font:inherit;color:inherit}
 h4{scroll-margin-top:90px}
 @media(max-width:720px){
@@ -318,7 +315,7 @@ h4{scroll-margin-top:90px}
   .q-card{height:260px}
 }
 @media print{
-  .quiz-tabs,.q-actions,.q-card-ctrl,.q-card-progress,.chk,.pager,.modal,.resume-btn,.side-progress,.t-new{display:none!important}
+  .quiz-tabs,.q-actions,.q-card-ctrl,.q-card-progress,.chk,.pager,.modal,.side-progress,.t-new{display:none!important}
   header,.sidebar,.top-btn,.icon-btn{display:none!important}
   .layout{display:block;padding:0}
   .chapter{break-inside:avoid;box-shadow:none;border:1px solid #ccc;margin-bottom:10px}
@@ -346,7 +343,6 @@ h4{scroll-margin-top:90px}
         <span class="s-icon">⌕</span>
       </div>
       <span id="searchInfo"></span>
-      <button class="resume-btn" id="resumeBtn" title="回到上次读到的章节"></button>
       <button class="icon-btn" id="themeBtn" title="切换主题（快捷键 T）">◐ 主题</button>
       <button class="icon-btn" id="expandBtn" title="展开或收起全部（快捷键 E）">⇕ 全部</button>
       <button class="icon-btn" id="helpBtn" title="快捷键说明（快捷键 ?）">⌨ 快捷键</button>
@@ -1876,7 +1872,7 @@ main "$@"</pre>
         <tr><td><kbd>1</kbd> / <kbd>2</kbd></td><td>记忆卡片标记“还不熟” / “记住了”</td></tr>
       </tbody>
     </table></div>
-    <p style="color:var(--muted);font-size:12.5px;margin-bottom:0">每章标题右侧的 ○ 可以把该章标记为“已掌握”，学习进度保存在当前浏览器中。</p>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:0">每章标题右侧的 ○ 可以把该章标记为“已掌握”。打卡、答题成绩和卡片掌握情况只在本次打开期间保留，关闭页面后自动清零。</p>
   </div>
 </div>
 
@@ -1897,6 +1893,9 @@ main "$@"</pre>
   var hits=[], hitIndex=-1;
 
   try{ if(localStorage.getItem('lh-theme')==='dark') root.setAttribute('data-theme','dark'); }catch(e){}
+  /* 清掉旧版本遗留在浏览器里的学习记录；重新打开时始终是全新状态 */
+  try{['lh-quiz-best','lh-cards-mastered','lh-mastered','lh-last'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
 
   themeBtn.addEventListener('click',function(){
     var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
@@ -2044,9 +2043,11 @@ main "$@"</pre>
 (function(){
   var $=function(s,el){return (el||document).querySelector(s);};
   var $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+  /* 学习记录只保存在内存中：关闭页面即清空，重新打开时是全新状态 */
+  var mem={};
   var store={
-    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
-    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+    get:function(k,d){var v=mem[k];return v!==undefined?JSON.parse(v):d;},
+    set:function(k,v){mem[k]=JSON.stringify(v);}
   };
   function shuffle(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=r[i];r[i]=r[j];r[j]=t;}return r;}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -2243,7 +2244,7 @@ main "$@"</pre>
       '</div></div><div class="q-row"><span class="q-label">题量</span><div class="q-chips" id="numChips">'+
       counts.map(function(n){return '<button class="q-chip'+(n===choice.count?' active':'')+'" data-num="'+n+'">'+(n==='全部'?'全部题目':n+' 题')+'</button>';}).join('')+
       '</div></div>';
-    if(best) html+='<div class="q-best">历史最佳：'+best.score+' / '+best.total+'（'+best.pct+'%）</div>';
+    if(best) html+='<div class="q-best">本次最佳：'+best.score+' / '+best.total+'（'+best.pct+'%）</div>';
     html+='<div class="q-actions"><button class="q-btn primary" id="startQuiz">开始答题</button><span class="q-tip-text">每题作答后立即给出解析 · 支持键盘 1–4 选择、回车下一题</span></div>';
     panelChoice.innerHTML=html;
     $('#catChips',panelChoice).addEventListener('click',function(ev){
@@ -2559,9 +2560,11 @@ main "$@"</pre>
 (function(){
   var $=function(s,el){return (el||document).querySelector(s);};
   var $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+  /* 学习记录只保存在内存中：关闭页面即清空 */
+  var mem={};
   var store={
-    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
-    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+    get:function(k,d){var v=mem[k];return v!==undefined?JSON.parse(v):d;},
+    set:function(k,v){mem[k]=JSON.stringify(v);}
   };
   function isTyping(){
     var tag=(document.activeElement && document.activeElement.tagName)||'';
@@ -2675,25 +2678,6 @@ main "$@"</pre>
     if(e.target.closest('#sidebar')||e.target.closest('#menuBtn')) return;
     sidebar.classList.remove('open');
   });
-
-  /* ---- resume reading ---- */
-  var resumeBtn=document.getElementById('resumeBtn');
-  var cur='', ticking=false;
-  function saveCur(){
-    cur='';
-    details.forEach(function(ch){ if(ch.getBoundingClientRect().top<170) cur=ch.id; });
-  }
-  window.addEventListener('scroll',function(){
-    if(ticking) return; ticking=true;
-    requestAnimationFrame(function(){saveCur();store.set('lh-last',cur);ticking=false;});
-  },{passive:true});
-  saveCur();
-  var last=store.get('lh-last','');
-  if(!cur && last && TITLES[last]){
-    resumeBtn.textContent='↩ 继续上次：'+TITLES[last];
-    resumeBtn.classList.add('show');
-    resumeBtn.addEventListener('click',function(){go(last);});
-  }
 })();
 </script>
 </body>
